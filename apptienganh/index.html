@@ -1,0 +1,3040 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>❤️❤️Học Từ Vựng Pro - NHTT</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+
+    <div class="container">
+      <div
+        class="sidebar"
+        id="sidebar"
+        onmouseenter="expandSidebar()"
+        onmouseleave="collapseSidebar()"
+      >
+        <div class="logo-section">
+          <div class="logo">❤️</div>
+          <div class="logo-text">Học Từ Vựng</div>
+        </div>
+        <ul class="nav-menu">
+          <li class="nav-item active" onclick="showSection('home')">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Trang chủ</span>
+          </li>
+          <li class="nav-item" onclick="showSection('library')">
+            <span class="nav-icon">📖</span>
+            <span class="nav-text">Thư viện của bạn</span>
+          </li>
+          <li class="nav-item" onclick="showSection('statistics')">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text">Thống kê</span>
+          </li>
+          <li class="nav-item" onclick="showSection('achievements')">
+            <span class="nav-icon">🏅</span>
+            <span class="nav-text">Thành tích</span>
+          </li>
+          <li class="nav-item" onclick="showSection('notifications')">
+            <span class="nav-icon">🔔</span>
+            <span class="nav-text">Thông báo</span>
+          </li>
+          <li class="nav-item" onclick="showSection('folders')">
+            <span class="nav-icon">📁</span>
+            <span class="nav-text">Thư mục của bạn</span>
+          </li>
+          <li class="nav-item" onclick="openFolderModal()">
+            <span class="nav-icon">➕</span>
+            <span class="nav-text">Tạo thư mục mới</span>
+          </li>
+          <li class="nav-item" onclick="showSection('test')">
+            <span class="nav-icon">📝</span>
+            <span class="nav-text">Làm bài Test</span>
+          </li>
+          <li class="nav-item" onclick="showSection('efforts')">
+            <span class="nav-icon">📈</span>
+            <span class="nav-text">Bảng cố gắng</span>
+          </li>
+          <li class="nav-item" onclick="showSection('settings')">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-text">Cài đặt</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="main-content">
+        <div class="header">
+          <h1>Chào mừng đến với Ứng dụng Học Từ Vựng Pro!</h1>
+          <p>Học từ vựng thông minh, hiệu quả và vui vẻ 🚀</p>
+          <div class="streak-badge" id="streakBadge">
+            🔥 <span id="streakDays">0</span> ngày
+          </div>
+        </div>
+
+        <!-- Home Section -->
+        <div class="section active" id="home">
+          <h2>📝 Nhập Từ Vựng</h2>
+
+          <div class="tabs">
+            <button class="tab-btn active" onclick="showInputMode(1)">
+              Nhập từng cặp
+            </button>
+            <button class="tab-btn" onclick="showInputMode(2)">
+              Nhập hàng loạt
+            </button>
+            <button class="tab-btn" onclick="showInputMode(3)">
+              Nhập từ file
+            </button>
+          </div>
+
+          <div id="inputMode1" class="input-mode">
+            <div class="input-group">
+              <input
+                type="text"
+                id="englishInput"
+                placeholder="Tiếng Anh (vd: Hello)"
+              />
+              <input
+                type="text"
+                id="vietnameseInput"
+                placeholder="Tiếng Việt (vd: Xin chào)"
+              />
+            </div>
+            <div class="input-group">
+              <select id="folderSelect">
+                <option value="">Chọn thư mục (tùy chọn)</option>
+              </select>
+              <select id="difficultySelect">
+                <option value="easy">Dễ</option>
+                <option value="medium" selected>Trung bình</option>
+                <option value="hard">Khó</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <input
+                type="text"
+                id="imageUrl"
+                placeholder="URL hình ảnh (tùy chọn)"
+              />
+              <input
+                type="file"
+                id="imageFileInput"
+                accept="image/*"
+                style="flex: 1"
+              />
+            </div>
+            <textarea
+              id="noteInput"
+              placeholder="Ghi chú cho từ vựng này (tùy chọn)"
+              style="height: 80px"
+            ></textarea>
+            <button class="btn-primary" onclick="addVocab()">
+              ➕ Thêm từ vựng
+            </button>
+          </div>
+
+          <div id="inputMode2" class="input-mode" style="display: none">
+            <p style="margin-bottom: 10px; color: #666">
+              Nhập theo cú pháp: <strong>TiếngAnh : TiếngViệt;</strong><br />
+              Ví dụ: <em>Hello : Xin chào; World : Thế giới;</em>
+            </p>
+            <textarea
+              id="bulkInput"
+              placeholder="Hello : Xin chào; World : Thế giới; Book : Sách;"
+            ></textarea>
+            <select
+              id="bulkFolderSelect"
+              style="width: 100%; margin-bottom: 10px"
+            >
+              <option value="">Chọn thư mục (tùy chọn)</option>
+            </select>
+            <button class="btn-primary" onclick="addBulkVocab()">
+              ➕ Thêm tất cả
+            </button>
+          </div>
+
+          <div id="inputMode3" class="input-mode" style="display: none">
+            <p style="margin-bottom: 10px; color: #666">
+              File phải theo định dạng mỗi dòng:
+              <strong>TiếngAnh : TiếngViệt</strong>
+            </p>
+            <div
+              class="file-upload"
+              onclick="document.getElementById('fileInput').click()"
+            >
+              <input
+                type="file"
+                id="fileInput"
+                accept=".txt"
+                onchange="handleFileUpload(event)"
+              />
+              <p>📁 Click để chọn file .txt</p>
+              <p style="font-size: 14px; color: #666">
+                hoặc kéo thả file vào đây
+              </p>
+            </div>
+            <select id="fileFolderSelect" style="width: 100%; margin: 15px 0">
+              <option value="">Chọn thư mục (tùy chọn)</option>
+            </select>
+          </div>
+
+          <div id="alertBox"></div>
+        </div>
+
+        <!-- Library Section -->
+        <div class="section" id="library">
+          <h2>📖 Thư Viện Từ Vựng</h2>
+
+          <!-- Bulk Actions -->
+          <div class="bulk-actions">
+            <h3>🗑️ Xóa Hàng Loạt</h3>
+            <div class="input-group">
+              <select id="bulkActionFolder" onchange="filterBulkVocab()">
+                <option value="">Tất cả thư mục</option>
+              </select>
+              <select id="bulkActionDifficulty" onchange="filterBulkVocab()">
+                <option value="">Tất cả độ khó</option>
+                <option value="easy">Dễ</option>
+                <option value="medium">Trung bình</option>
+                <option value="hard">Khó</option>
+              </select>
+              <input
+                type="text"
+                id="bulkActionSearch"
+                placeholder="🔍 Tìm kiếm..."
+                oninput="filterBulkVocab()"
+              />
+            </div>
+            <div style="margin: 15px 0">
+              <button class="btn-secondary" onclick="selectAllBulk()">
+                📌 Chọn tất cả
+              </button>
+              <button class="btn-secondary" onclick="deselectAllBulk()">
+                📌 Bỏ chọn tất cả
+              </button>
+              <button
+                class="btn-danger"
+                onclick="deleteSelectedVocab()"
+                style="margin-left: 10px"
+              >
+                🗑️ Xóa đã chọn
+              </button>
+            </div>
+            <div class="folder-vocab-grid" id="bulkVocabList"></div>
+          </div>
+
+          <!-- Normal Filter -->
+          <div class="input-group">
+            <select id="filterFolder" onchange="filterVocab()">
+              <option value="">Tất cả thư mục</option>
+            </select>
+            <select id="filterDifficulty" onchange="filterVocab()">
+              <option value="">Tất cả độ khó</option>
+              <option value="easy">Dễ</option>
+              <option value="medium">Trung bình</option>
+              <option value="hard">Khó</option>
+            </select>
+            <input
+              type="text"
+              id="searchVocab"
+              placeholder="🔍 Tìm kiếm từ vựng..."
+              oninput="filterVocab()"
+            />
+          </div>
+          <div style="margin-bottom: 15px">
+            <label style="margin-right: 15px">
+              <input
+                type="checkbox"
+                id="showFavoritesOnly"
+                onchange="filterVocab()"
+              />
+              Chỉ hiển thị yêu thích
+            </label>
+          </div>
+          <div class="vocab-grid" id="vocabGrid"></div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="section" id="statistics">
+          <h2>📊 Thống Kê Học Tập</h2>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3 id="totalVocabStat">0</h3>
+              <p>Tổng từ vựng</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="totalTestsStat">0</h3>
+              <p>Bài test đã làm</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="averageScoreStat">0%</h3>
+              <p>Điểm trung bình</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="streakStatDisplay">0</h3>
+              <p>Chuỗi ngày học</p>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <h3 style="margin-bottom: 15px">📈 Tiến trình 7 ngày gần đây</h3>
+            <canvas id="progressChart" style="max-height: 300px"></canvas>
+          </div>
+
+          <div class="chart-container">
+            <h3 style="margin-bottom: 15px">🎯 Phân bố độ khó</h3>
+            <div
+              id="difficultyChart"
+              style="display: flex; gap: 20px; justify-content: center"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Achievements Section -->
+        <div class="section" id="achievements">
+          <h2>🏅 Thành Tích</h2>
+          <p style="margin-bottom: 20px; color: #666">
+            Hoàn thành các thử thách để mở khóa huy hiệu!
+          </p>
+
+          <div class="achievements-grid" id="achievementsGrid"></div>
+        </div>
+
+        <!-- Notifications Section -->
+        <div class="section" id="notifications">
+          <h2>🔔 Thông Báo</h2>
+          <div id="notificationsList">
+            <div class="alert alert-success">
+              ✅ Chào mừng bạn đến với ứng dụng học từ vựng Pro!
+            </div>
+            <div class="alert alert-success">
+              📚 Hãy bắt đầu thêm từ vựng để học nhé!
+            </div>
+          </div>
+        </div>
+
+        <!-- Folders Section -->
+        <div class="section" id="folders">
+          <h2>📁 Quản Lý Thư Mục</h2>
+          <button
+            class="btn-primary"
+            onclick="openFolderModal()"
+            style="margin-bottom: 20px"
+          >
+            ➕ Tạo thư mục mới
+          </button>
+          <button
+            class="btn-secondary"
+            onclick="openMergeFolderModal()"
+            style="margin-bottom: 20px"
+          >
+            🔄 Gộp thư mục
+          </button>
+          <div id="foldersList"></div>
+        </div>
+
+        <!-- Test Section -->
+        <div class="section" id="test">
+          <h2>📝 Làm Bài Test</h2>
+
+          <div class="tabs" style="margin-bottom: 20px">
+            <button class="tab-btn active" onclick="showTestMode('quiz')">
+              Quiz (Trắc nghiệm)
+            </button>
+            <button class="tab-btn" onclick="showTestMode('fill-in-blank')">
+              Điền từ
+            </button>
+            <button class="tab-btn" onclick="showTestMode('flashcard')">
+              Flashcard
+            </button>
+            <button class="tab-btn" onclick="showTestMode('reverse')">
+              Luyện ngược (VN → EN)
+            </button>
+            <button class="tab-btn" onclick="showTestMode('spaced')">
+              Spaced Repetition
+            </button>
+          </div>
+
+          <div id="testSetup">
+            <select id="testFolder" style="width: 100%; margin-bottom: 15px">
+              <option value="">Tất cả từ vựng</option>
+            </select>
+            <select
+              id="testDifficulty"
+              style="width: 100%; margin-bottom: 15px"
+            >
+              <option value="">Tất cả độ khó</option>
+              <option value="easy">Dễ</option>
+              <option value="medium">Trung bình</option>
+              <option value="hard">Khó</option>
+            </select>
+            <div style="margin-bottom: 15px">
+              <label>
+                <input type="checkbox" id="enableHints" checked /> Hiển thị gợi
+                ý trong điền từ
+              </label>
+            </div>
+            <button class="btn-primary" onclick="startTest()">
+              🚀 Bắt đầu Test
+            </button>
+          </div>
+
+          <div id="testContent" style="display: none">
+            <div class="test-header">
+              <div class="test-score" id="testScore">Điểm: 0 / 0</div>
+              <button class="btn-danger" onclick="exitTest()">❌ Thoát</button>
+            </div>
+            <div class="test-progress">
+              <div class="test-progress-bar" id="progressBar"></div>
+            </div>
+            <div id="testQuestion"></div>
+          </div>
+
+          <div id="testResult" style="display: none; text-align: center">
+            <h2 style="color: var(--primary); margin-bottom: 20px">
+              🎉 Hoàn thành!
+            </h2>
+            <div class="test-score" id="finalScore"></div>
+            <div id="wrongAnswersReview" style="margin: 20px 0"></div>
+            <button
+              class="btn-primary"
+              onclick="reviewWrongAnswers()"
+              style="margin: 10px"
+            >
+              📝 Ôn lại từ sai
+            </button>
+            <button class="btn-primary" onclick="exitTest()">
+              🏠 Về trang chủ
+            </button>
+          </div>
+        </div>
+
+        <!-- Efforts Section -->
+        <div class="section" id="efforts">
+          <h2>📈 Bảng Cố Gắng</h2>
+          <p style="margin-bottom: 20px; color: #666">
+            Những thành tích và cố gắng của bạn trong suốt thời gian qua
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3 id="totalDays">0</h3>
+              <p>Tổng số ngày học</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="totalWordsLearned">0</h3>
+              <p>Từ vựng đã học</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="totalTime">0</h3>
+              <p>Phút học tập</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="currentStreak">0</h3>
+              <p>Chuỗi ngày hiện tại</p>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <h3 style="margin-bottom: 15px">📊 Lịch sử học tập 30 ngày</h3>
+            <canvas id="effortsChart" style="max-height: 300px"></canvas>
+          </div>
+
+          <div class="chart-container">
+            <h3 style="margin-bottom: 15px">🎯 Mục tiêu đã đạt được</h3>
+            <div
+              id="goalsAchieved"
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+              "
+            >
+              <!-- Goals will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="section" id="settings">
+          <h2>⚙️ Cài Đặt</h2>
+
+          <div
+            style="
+              background: var(--bg-light);
+              padding: 20px;
+              border-radius: 12px;
+              margin-bottom: 20px;
+            "
+          >
+            <h3 style="margin-bottom: 15px">⏰ Nhắc nhở học tập</h3>
+            <div class="reminder-time">
+              <label>
+                <input
+                  type="checkbox"
+                  id="reminderEnabled"
+                  onchange="saveSettings()"
+                />
+                Bật nhắc nhở
+              </label>
+            </div>
+            <div class="reminder-time">
+              <label>Thời gian:</label>
+              <input
+                type="time"
+                id="reminderTime"
+                value="20:00"
+                onchange="saveSettings()"
+              />
+            </div>
+          </div>
+
+          <div
+            style="
+              background: var(--bg-light);
+              padding: 20px;
+              border-radius: 12px;
+              margin-bottom: 20px;
+            "
+          >
+            <h3 style="margin-bottom: 15px">📥 Xuất & Nhập Dữ Liệu</h3>
+            <div class="input-group">
+              <select id="exportFolderSelect" style="flex: 1">
+                <option value="">Tất cả thư mục</option>
+              </select>
+            </div>
+            <div class="export-buttons">
+              <button class="btn-primary" onclick="exportData('json')">
+                📄 Xuất JSON
+              </button>
+              <button class="btn-primary" onclick="exportData('txt')">
+                📝 Xuất TXT
+              </button>
+              <button class="btn-primary" onclick="exportData('csv')">
+                📊 Xuất CSV
+              </button>
+              <button
+                class="btn-success"
+                onclick="document.getElementById('importFile').click()"
+              >
+                📥 Nhập dữ liệu
+              </button>
+              <input
+                type="file"
+                id="importFile"
+                accept=".json"
+                style="display: none"
+                onchange="importData(event)"
+              />
+            </div>
+          </div>
+
+          <div
+            style="
+              background: var(--bg-light);
+              padding: 20px;
+              border-radius: 12px;
+              margin-bottom: 20px;
+            "
+          >
+            <h3 style="margin-bottom: 15px">🔊 Phát âm</h3>
+            <div class="reminder-time">
+              <label>
+                <input
+                  type="checkbox"
+                  id="autoPlaySound"
+                  checked
+                  onchange="saveSettings()"
+                />
+                Tự động phát âm trong test
+              </label>
+            </div>
+            <div class="reminder-time">
+              <label>Giọng đọc:</label>
+              <select id="voiceType" onchange="saveSettings()">
+                <option value="default">Mặc định</option>
+                <option value="male-deep">Giọng trầm</option>
+                <option value="male-high">Giọng cao</option>
+                <option value="female">Giọng nữ</option>
+                <option value="male">Giọng nam</option>
+              </select>
+            </div>
+            <div class="reminder-time">
+              <label>Tốc độ phát âm:</label>
+              <select id="speechRate" onchange="saveSettings()">
+                <option value="0.8">Chậm</option>
+                <option value="1" selected>Bình thường</option>
+                <option value="1.2">Nhanh</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            style="
+              background: var(--bg-light);
+              padding: 20px;
+              border-radius: 12px;
+            "
+          >
+            <h3 style="margin-bottom: 15px; color: var(--danger)">
+              ⚠️ Xóa Dữ Liệu
+            </h3>
+            <button class="btn-danger" onclick="clearAllData()">
+              🗑️ Xóa toàn bộ dữ liệu
+            </button>
+          </div>
+        </div>
+
+        <div class="footer">
+          <p><strong>Nhà phát triển trang web NGUYỄN HOÀNG TUẤN TÚ </strong></p>
+          <p style="margin-top: 10px; opacity: 0.8">
+            © 2025 - Học từ vựng thông minh
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="folderModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>📁 Tạo Thư Mục Mới</h2>
+          <button class="close-modal" onclick="closeFolderModal()">✖</button>
+        </div>
+        <input
+          type="text"
+          id="folderNameInput"
+          placeholder="Tên thư mục"
+          style="width: 100%; margin-bottom: 15px"
+        />
+        <button class="btn-primary" onclick="createFolder()">✅ Tạo</button>
+      </div>
+    </div>
+
+    <div class="modal" id="mergeFolderModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>🔄 Gộp Thư Mục</h2>
+          <button class="close-modal" onclick="closeMergeFolderModal()">
+            ✖
+          </button>
+        </div>
+        <div class="input-group">
+          <select id="mergeFolder1" style="flex: 1">
+            <option value="">Chọn thư mục thứ nhất</option>
+          </select>
+          <select id="mergeFolder2" style="flex: 1">
+            <option value="">Chọn thư mục thứ hai</option>
+          </select>
+        </div>
+        <input
+          type="text"
+          id="mergedFolderName"
+          placeholder="Tên thư mục mới"
+          style="width: 100%; margin-bottom: 15px"
+        />
+        <button class="btn-primary" onclick="mergeFolders()">
+          ✅ Gộp thư mục
+        </button>
+      </div>
+    </div>
+
+    <div class="modal" id="editModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>✏️ Chỉnh Sửa Từ Vựng</h2>
+          <button class="close-modal" onclick="closeEditModal()">✖</button>
+        </div>
+        <input
+          type="text"
+          id="editEnglish"
+          placeholder="Tiếng Anh"
+          style="width: 100%; margin-bottom: 10px"
+        />
+        <input
+          type="text"
+          id="editVietnamese"
+          placeholder="Tiếng Việt"
+          style="width: 100%; margin-bottom: 10px"
+        />
+        <input
+          type="text"
+          id="editImage"
+          placeholder="URL hình ảnh"
+          style="width: 100%; margin-bottom: 10px"
+        />
+        <select id="editDifficulty" style="width: 100%; margin-bottom: 10px">
+          <option value="easy">Dễ</option>
+          <option value="medium">Trung bình</option>
+          <option value="hard">Khó</option>
+        </select>
+        <textarea
+          id="editNote"
+          placeholder="Ghi chú"
+          style="width: 100%; margin-bottom: 15px; height: 80px"
+        ></textarea>
+        <button class="btn-primary" onclick="saveEdit()">💾 Lưu</button>
+      </div>
+    </div>
+
+    <div class="modal" id="folderDetailModal">
+      <div class="modal-content" style="max-width: 800px">
+        <div class="modal-header">
+          <h2 id="folderDetailTitle">📁 Chi Tiết Thư Mục</h2>
+          <button class="close-modal" onclick="closeFolderDetailModal()">
+            ✖
+          </button>
+        </div>
+        <div class="input-group">
+          <input
+            type="text"
+            id="editFolderName"
+            placeholder="Tên thư mục"
+            style="flex: 1"
+          />
+          <button class="btn-primary" onclick="updateFolderName()">
+            ✏️ Đổi tên
+          </button>
+        </div>
+        <div
+          class="folder-vocab-grid"
+          id="folderVocabList"
+          style="max-height: 400px; margin-top: 20px"
+        ></div>
+      </div>
+    </div>
+
+    <script>
+      // Data storage
+      let vocabData = JSON.parse(localStorage.getItem("vocabData")) || [];
+      let folders = JSON.parse(localStorage.getItem("folders")) || [];
+      let testResults = JSON.parse(localStorage.getItem("testResults")) || {
+        bestScore: 0,
+        totalTests: 0,
+        wrongWords: [],
+        history: [],
+        weeklyScores: {},
+        monthlyScores: {},
+      };
+      let achievements = JSON.parse(localStorage.getItem("achievements")) || {
+        firstWord: false,
+        first10Words: false,
+        first50Words: false,
+        first100Words: false,
+        firstTest: false,
+        perfectScore: false,
+        streak7Days: false,
+        streak30Days: false,
+        master100Words: false,
+        testMaster: false,
+        vocabularyKing: false,
+        perfectWeek: false,
+        studyMarathon: false,
+        speedDemon: false,
+        // New achievements
+        grammarMaster: false,
+        pronunciationPro: false,
+        dailyChampion: false,
+        weekendLearner: false,
+        earlyBird: false,
+        nightOwl: false,
+        consistencyKing: false,
+        speedReader: false,
+        memoryMaster: false,
+        polyglot: false,
+        vocabularyCollector: false,
+        testAddict: false,
+        perfectMonth: false,
+        studyStreak: false,
+        challengeCompleted: false,
+      };
+      let settings = JSON.parse(localStorage.getItem("settings")) || {
+        darkMode: false,
+        reminderEnabled: false,
+        reminderTime: "20:00",
+        autoPlaySound: true,
+        speechRate: 1,
+        voiceType: "default",
+        enableHints: true,
+      };
+      let streak = JSON.parse(localStorage.getItem("streak")) || {
+        count: 0,
+        lastDate: null,
+      };
+      let userEfforts = JSON.parse(localStorage.getItem("userEfforts")) || {
+        totalDays: 0,
+        totalWordsLearned: 0,
+        totalTime: 0,
+        currentStreak: 0,
+        studyHistory: [],
+        goals: [],
+      };
+
+      let currentTest = {
+        mode: "quiz",
+        words: [],
+        currentIndex: 0,
+        score: 0,
+        wrongAnswers: [],
+        userAnswers: [], // Track user answers for review
+      };
+
+      let editingIndex = -1;
+      let currentEditingFolder = "";
+      let selectedVocabForBulk = new Set();
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        loadSettings();
+        updateFolderSelects();
+        displayVocab();
+        displayFolders();
+        updateEfforts();
+        updateStreak();
+        checkAchievements();
+        updateStatistics();
+        checkReminder();
+        displayAchievements();
+        displayBulkVocabList();
+
+        // Add Enter key event for fill-in-blank
+        document.addEventListener("keypress", function (e) {
+          if (e.key === "Enter" && document.getElementById("fillInAnswer")) {
+            checkFillInAnswer();
+          }
+        });
+      });
+
+      // Dark Mode
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+        settings.darkMode = document.body.classList.contains("dark-mode");
+        localStorage.setItem("settings", JSON.stringify(settings));
+        const btn = document.querySelector(".dark-mode-toggle");
+        btn.textContent = settings.darkMode ? "☀️" : "🌙";
+      }
+
+      function loadSettings() {
+        if (settings.darkMode) {
+          document.body.classList.add("dark-mode");
+          document.querySelector(".dark-mode-toggle").textContent = "☀️";
+        }
+        document.getElementById("reminderEnabled").checked =
+          settings.reminderEnabled;
+        document.getElementById("reminderTime").value = settings.reminderTime;
+        document.getElementById("autoPlaySound").checked =
+          settings.autoPlaySound;
+        document.getElementById("speechRate").value = settings.speechRate;
+        document.getElementById("voiceType").value = settings.voiceType;
+        document.getElementById("enableHints").checked =
+          settings.enableHints !== false;
+      }
+
+      function saveSettings() {
+        settings.reminderEnabled =
+          document.getElementById("reminderEnabled").checked;
+        settings.reminderTime = document.getElementById("reminderTime").value;
+        settings.autoPlaySound =
+          document.getElementById("autoPlaySound").checked;
+        settings.speechRate = parseFloat(
+          document.getElementById("speechRate").value
+        );
+        settings.voiceType = document.getElementById("voiceType").value;
+        settings.enableHints = document.getElementById("enableHints").checked;
+        localStorage.setItem("settings", JSON.stringify(settings));
+        showAlert("✅ Đã lưu cài đặt!", "success");
+      }
+
+      // Sidebar hover functionality
+      function expandSidebar() {
+        document.getElementById("sidebar").classList.remove("collapsed");
+      }
+
+      function collapseSidebar() {
+        document.getElementById("sidebar").classList.add("collapsed");
+      }
+
+      // Streak management
+      function updateStreak() {
+        const today = new Date().toDateString();
+        const lastDate = streak.lastDate;
+
+        if (lastDate === today) {
+          // Already studied today
+        } else if (
+          lastDate === new Date(Date.now() - 86400000).toDateString()
+        ) {
+          // Studied yesterday, continue streak
+          streak.count++;
+          streak.lastDate = today;
+        } else if (lastDate === null) {
+          // First time
+          streak.count = 1;
+          streak.lastDate = today;
+        } else {
+          // Streak broken
+          streak.count = 1;
+          streak.lastDate = today;
+        }
+
+        localStorage.setItem("streak", JSON.stringify(streak));
+        document.getElementById("streakDays").textContent = streak.count;
+        document.getElementById("streakStatDisplay").textContent = streak.count;
+      }
+
+      // Show section
+      function showSection(sectionName) {
+        document
+          .querySelectorAll(".section")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById(sectionName).classList.add("active");
+
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((item) => item.classList.remove("active"));
+        event.target.closest(".nav-item").classList.add("active");
+
+        if (sectionName === "library") {
+          displayVocab();
+          displayBulkVocabList();
+        } else if (sectionName === "folders") {
+          displayFolders();
+        } else if (sectionName === "statistics") {
+          updateStatistics();
+        } else if (sectionName === "achievements") {
+          displayAchievements();
+        } else if (sectionName === "efforts") {
+          updateEfforts();
+        }
+      }
+
+      // Input modes
+      function showInputMode(mode) {
+        document
+          .querySelectorAll(".input-mode")
+          .forEach((m) => (m.style.display = "none"));
+        document.getElementById("inputMode" + mode).style.display = "block";
+
+        document
+          .querySelectorAll("#home .tab-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+      }
+
+      // Image file upload
+      document
+        .getElementById("imageFileInput")
+        .addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+              document.getElementById("imageUrl").value = event.target.result;
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+
+      // Add vocabulary (Mode 1)
+      function addVocab() {
+        const english = document.getElementById("englishInput").value.trim();
+        const vietnamese = document
+          .getElementById("vietnameseInput")
+          .value.trim();
+        const folder = document.getElementById("folderSelect").value;
+        const imageUrl = document.getElementById("imageUrl").value.trim();
+        const difficulty = document.getElementById("difficultySelect").value;
+        const note = document.getElementById("noteInput").value.trim();
+
+        if (!english || !vietnamese) {
+          showAlert("Vui lòng nhập cả tiếng Anh và tiếng Việt!", "error");
+          return;
+        }
+
+        const isDuplicate = vocabData.some(
+          (v) => v.english.toLowerCase() === english.toLowerCase()
+        );
+
+        if (isDuplicate) {
+          showAlert("Từ vựng này đã tồn tại!", "error");
+          return;
+        }
+
+        vocabData.push({
+          english,
+          vietnamese,
+          folder,
+          imageUrl,
+          difficulty,
+          note,
+          favorite: false,
+          reviewCount: 0,
+          lastReviewed: null,
+          nextReview: Date.now(),
+          createdAt: new Date().toISOString(),
+        });
+
+        saveData();
+        showAlert("✅ Đã thêm từ vựng thành công!", "success");
+        addNotification(`📚 Đã thêm từ mới: ${english}`);
+
+        document.getElementById("englishInput").value = "";
+        document.getElementById("vietnameseInput").value = "";
+        document.getElementById("imageUrl").value = "";
+        document.getElementById("noteInput").value = "";
+        document.getElementById("imageFileInput").value = "";
+
+        checkAchievements();
+      }
+
+      // Add bulk vocabulary (Mode 2)
+      function addBulkVocab() {
+        const bulkText = document.getElementById("bulkInput").value.trim();
+        const folder = document.getElementById("bulkFolderSelect").value;
+
+        if (!bulkText) {
+          showAlert("Vui lòng nhập dữ liệu!", "error");
+          return;
+        }
+
+        const pairs = bulkText.split(";").filter((p) => p.trim());
+        let added = 0;
+        let duplicates = 0;
+        let errors = 0;
+
+        pairs.forEach((pair) => {
+          const parts = pair.split(":");
+          if (parts.length !== 2) {
+            errors++;
+            return;
+          }
+
+          const english = parts[0].trim();
+          const vietnamese = parts[1].trim();
+
+          if (!english || !vietnamese) {
+            errors++;
+            return;
+          }
+
+          const isDuplicate = vocabData.some(
+            (v) => v.english.toLowerCase() === english.toLowerCase()
+          );
+
+          if (isDuplicate) {
+            duplicates++;
+            return;
+          }
+
+          vocabData.push({
+            english,
+            vietnamese,
+            folder,
+            imageUrl: "",
+            difficulty: "medium",
+            note: "",
+            favorite: false,
+            reviewCount: 0,
+            lastReviewed: null,
+            nextReview: Date.now(),
+            createdAt: new Date().toISOString(),
+          });
+          added++;
+        });
+
+        saveData();
+
+        let message = `✅ Đã thêm ${added} từ vựng!`;
+        if (duplicates > 0) message += ` (${duplicates} từ trùng lặp)`;
+        if (errors > 0) message += ` (${errors} lỗi định dạng)`;
+
+        showAlert(message, added > 0 ? "success" : "error");
+        if (added > 0) addNotification(`📚 Đã thêm ${added} từ vựng mới`);
+        document.getElementById("bulkInput").value = "";
+        checkAchievements();
+      }
+
+      // Handle file upload (Mode 3)
+      function handleFileUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const folder = document.getElementById("fileFolderSelect").value;
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+          const text = e.target.result;
+          const lines = text.split("\n").filter((l) => l.trim());
+
+          let added = 0;
+          let duplicates = 0;
+          let errors = 0;
+
+          lines.forEach((line) => {
+            const parts = line.split(":");
+            if (parts.length !== 2) {
+              errors++;
+              return;
+            }
+
+            const english = parts[0].trim();
+            const vietnamese = parts[1].trim();
+
+            if (!english || !vietnamese) {
+              errors++;
+              return;
+            }
+
+            const isDuplicate = vocabData.some(
+              (v) => v.english.toLowerCase() === english.toLowerCase()
+            );
+
+            if (isDuplicate) {
+              duplicates++;
+              return;
+            }
+
+            vocabData.push({
+              english,
+              vietnamese,
+              folder,
+              imageUrl: "",
+              difficulty: "medium",
+              note: "",
+              favorite: false,
+              reviewCount: 0,
+              lastReviewed: null,
+              nextReview: Date.now(),
+              createdAt: new Date().toISOString(),
+            });
+            added++;
+          });
+
+          saveData();
+
+          let message = `✅ Đã thêm ${added} từ vựng từ file!`;
+          if (duplicates > 0) message += ` (${duplicates} từ trùng lặp)`;
+          if (errors > 0) message += ` (${errors} dòng sai định dạng)`;
+
+          showAlert(message, added > 0 ? "success" : "error");
+          if (added > 0) addNotification(`📂 Đã nhập ${added} từ từ file`);
+          event.target.value = "";
+          checkAchievements();
+        };
+
+        reader.readAsText(file);
+      }
+
+      // Display vocabulary cards
+      function displayVocab() {
+        const grid = document.getElementById("vocabGrid");
+        const searchTerm = document
+          .getElementById("searchVocab")
+          .value.toLowerCase();
+        const filterFolderVal = document.getElementById("filterFolder").value;
+        const filterDifficultyVal =
+          document.getElementById("filterDifficulty").value;
+        const showFavoritesOnly =
+          document.getElementById("showFavoritesOnly").checked;
+
+        let filtered = vocabData.filter((v) => {
+          const matchSearch =
+            v.english.toLowerCase().includes(searchTerm) ||
+            v.vietnamese.toLowerCase().includes(searchTerm);
+          const matchFolder = !filterFolderVal || v.folder === filterFolderVal;
+          const matchDifficulty =
+            !filterDifficultyVal || v.difficulty === filterDifficultyVal;
+          const matchFavorite = !showFavoritesOnly || v.favorite;
+          return matchSearch && matchFolder && matchDifficulty && matchFavorite;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML =
+            '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: #999;">Chưa có từ vựng nào. Hãy thêm từ vựng mới!</p>';
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((vocab, index) => {
+            const realIndex = vocabData.indexOf(vocab);
+            const difficultyClass = `difficulty-${vocab.difficulty}`;
+            const favoriteIcon = vocab.favorite ? "⭐" : "☆";
+            return `
+                    <div class="vocab-card ${vocab.favorite ? "favorite" : ""}">
+                        ${
+                          vocab.folder
+                            ? `<div class="folder-badge">${vocab.folder}</div>`
+                            : ""
+                        }
+                        <button class="favorite-btn" onclick="toggleFavorite(${realIndex})">${favoriteIcon}</button>
+                        ${
+                          vocab.imageUrl
+                            ? `<img src="${vocab.imageUrl}" alt="${vocab.english}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">`
+                            : ""
+                        }
+                        <h3>
+                            ${vocab.english}
+                            <span class="difficulty-badge ${difficultyClass}">${
+              vocab.difficulty === "easy"
+                ? "Dễ"
+                : vocab.difficulty === "medium"
+                ? "TB"
+                : "Khó"
+            }</span>
+                        </h3>
+                        <p>${vocab.vietnamese}</p>
+                        ${
+                          vocab.note
+                            ? `<p class="vocab-note">📝 ${vocab.note}</p>`
+                            : ""
+                        }
+                        <div class="vocab-actions">
+                            <button class="btn-secondary" onclick="speakWord('${vocab.english.replace(
+                              /'/g,
+                              "\\'"
+                            )}')">🔊</button>
+                            <button class="btn-secondary" onclick="editVocab(${realIndex})">✏️ Sửa</button>
+                            <button class="btn-danger" onclick="deleteVocab(${realIndex})">🗑️</button>
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      // Bulk vocabulary management
+      function displayBulkVocabList() {
+        const list = document.getElementById("bulkVocabList");
+        const searchTerm = document
+          .getElementById("bulkActionSearch")
+          .value.toLowerCase();
+        const filterFolderVal =
+          document.getElementById("bulkActionFolder").value;
+        const filterDifficultyVal = document.getElementById(
+          "bulkActionDifficulty"
+        ).value;
+
+        let filtered = vocabData.filter((v) => {
+          const matchSearch =
+            v.english.toLowerCase().includes(searchTerm) ||
+            v.vietnamese.toLowerCase().includes(searchTerm);
+          const matchFolder = !filterFolderVal || v.folder === filterFolderVal;
+          const matchDifficulty =
+            !filterDifficultyVal || v.difficulty === filterDifficultyVal;
+          return matchSearch && matchFolder && matchDifficulty;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML =
+            '<p style="text-align: center; padding: 20px; color: #999;">Không có từ vựng nào.</p>';
+          return;
+        }
+
+        list.innerHTML = filtered
+          .map((vocab, index) => {
+            const realIndex = vocabData.indexOf(vocab);
+            const isSelected = selectedVocabForBulk.has(realIndex);
+            return `
+                    <div class="folder-vocab-item ${
+                      isSelected ? "selected" : ""
+                    }" onclick="toggleBulkSelection(${realIndex})">
+                        <div>
+                            <strong>${vocab.english}</strong> - ${
+              vocab.vietnamese
+            }
+                            ${
+                              vocab.folder
+                                ? `<span style="color: #666; font-size: 12px;">(${vocab.folder})</span>`
+                                : ""
+                            }
+                        </div>
+                        <div>
+                            <span class="difficulty-badge difficulty-${
+                              vocab.difficulty
+                            }">
+                                ${
+                                  vocab.difficulty === "easy"
+                                    ? "Dễ"
+                                    : vocab.difficulty === "medium"
+                                    ? "TB"
+                                    : "Khó"
+                                }
+                            </span>
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      function filterBulkVocab() {
+        displayBulkVocabList();
+      }
+
+      function toggleBulkSelection(index) {
+        if (selectedVocabForBulk.has(index)) {
+          selectedVocabForBulk.delete(index);
+        } else {
+          selectedVocabForBulk.add(index);
+        }
+        displayBulkVocabList();
+      }
+
+      function selectAllBulk() {
+        const searchTerm = document
+          .getElementById("bulkActionSearch")
+          .value.toLowerCase();
+        const filterFolderVal =
+          document.getElementById("bulkActionFolder").value;
+        const filterDifficultyVal = document.getElementById(
+          "bulkActionDifficulty"
+        ).value;
+
+        let filtered = vocabData.filter((v) => {
+          const matchSearch =
+            v.english.toLowerCase().includes(searchTerm) ||
+            v.vietnamese.toLowerCase().includes(searchTerm);
+          const matchFolder = !filterFolderVal || v.folder === filterFolderVal;
+          const matchDifficulty =
+            !filterDifficultyVal || v.difficulty === filterDifficultyVal;
+          return matchSearch && matchFolder && matchDifficulty;
+        });
+
+        selectedVocabForBulk.clear();
+        filtered.forEach((vocab) => {
+          const index = vocabData.indexOf(vocab);
+          selectedVocabForBulk.add(index);
+        });
+        displayBulkVocabList();
+      }
+
+      function deselectAllBulk() {
+        selectedVocabForBulk.clear();
+        displayBulkVocabList();
+      }
+
+      function deleteSelectedVocab() {
+        if (selectedVocabForBulk.size === 0) {
+          showAlert("Vui lòng chọn ít nhất một từ vựng để xóa!", "error");
+          return;
+        }
+
+        if (
+          confirm(
+            `Bạn có chắc muốn xóa ${selectedVocabForBulk.size} từ vựng đã chọn?`
+          )
+        ) {
+          // Convert to array and sort in descending order to avoid index issues
+          const indices = Array.from(selectedVocabForBulk).sort(
+            (a, b) => b - a
+          );
+          indices.forEach((index) => {
+            vocabData.splice(index, 1);
+          });
+          selectedVocabForBulk.clear();
+          saveData();
+          displayVocab();
+          displayBulkVocabList();
+          showAlert(`✅ Đã xóa ${indices.length} từ vựng!`, "success");
+        }
+      }
+
+      // Filter vocabulary
+      function filterVocab() {
+        displayVocab();
+      }
+
+      // Toggle favorite
+      function toggleFavorite(index) {
+        vocabData[index].favorite = !vocabData[index].favorite;
+        saveData();
+        displayVocab();
+        showAlert(
+          vocabData[index].favorite
+            ? "⭐ Đã thêm vào yêu thích!"
+            : "☆ Đã bỏ yêu thích!",
+          "success"
+        );
+      }
+
+      // Speak word with different voices
+      function speakWord(text) {
+        if ("speechSynthesis" in window) {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "en-US";
+          utterance.rate = settings.speechRate;
+
+          // Set voice based on user selection
+          const voices = window.speechSynthesis.getVoices();
+          let selectedVoice = null;
+
+          switch (settings.voiceType) {
+            case "male-deep":
+              selectedVoice = voices.find(
+                (voice) =>
+                  voice.name.includes("Google") &&
+                  voice.name.includes("Male") &&
+                  voice.name.includes("Deep")
+              );
+              break;
+            case "male-high":
+              selectedVoice = voices.find(
+                (voice) =>
+                  voice.name.includes("Google") &&
+                  voice.name.includes("Male") &&
+                  !voice.name.includes("Deep")
+              );
+              break;
+            case "female":
+              selectedVoice = voices.find(
+                (voice) =>
+                  voice.name.includes("Google") && voice.name.includes("Female")
+              );
+              break;
+            case "male":
+              selectedVoice = voices.find(
+                (voice) =>
+                  voice.name.includes("Google") && voice.name.includes("Male")
+              );
+              break;
+            default:
+              // Use default voice
+              break;
+          }
+
+          if (selectedVoice) {
+            utterance.voice = selectedVoice;
+          }
+
+          window.speechSynthesis.speak(utterance);
+        } else {
+          showAlert("Trình duyệt không hỗ trợ phát âm!", "error");
+        }
+      }
+
+      // Edit vocabulary
+      function editVocab(index) {
+        editingIndex = index;
+        const vocab = vocabData[index];
+
+        document.getElementById("editEnglish").value = vocab.english;
+        document.getElementById("editVietnamese").value = vocab.vietnamese;
+        document.getElementById("editImage").value = vocab.imageUrl || "";
+        document.getElementById("editDifficulty").value = vocab.difficulty;
+        document.getElementById("editNote").value = vocab.note || "";
+
+        document.getElementById("editModal").classList.add("active");
+      }
+
+      // Save edit
+      function saveEdit() {
+        if (editingIndex === -1) return;
+
+        const english = document.getElementById("editEnglish").value.trim();
+        const vietnamese = document
+          .getElementById("editVietnamese")
+          .value.trim();
+        const imageUrl = document.getElementById("editImage").value.trim();
+        const difficulty = document.getElementById("editDifficulty").value;
+        const note = document.getElementById("editNote").value.trim();
+
+        if (!english || !vietnamese) {
+          showAlert("Vui lòng nhập đầy đủ thông tin!", "error");
+          return;
+        }
+
+        vocabData[editingIndex].english = english;
+        vocabData[editingIndex].vietnamese = vietnamese;
+        vocabData[editingIndex].imageUrl = imageUrl;
+        vocabData[editingIndex].difficulty = difficulty;
+        vocabData[editingIndex].note = note;
+
+        saveData();
+        displayVocab();
+        closeEditModal();
+        showAlert("✅ Đã cập nhật từ vựng!", "success");
+      }
+
+      // Delete vocabulary
+      function deleteVocab(index) {
+        if (confirm("Bạn có chắc muốn xóa từ vựng này?")) {
+          vocabData.splice(index, 1);
+          saveData();
+          displayVocab();
+          displayBulkVocabList();
+          showAlert("✅ Đã xóa từ vựng!", "success");
+        }
+      }
+
+      // Folder management
+      function openFolderModal() {
+        document.getElementById("folderModal").classList.add("active");
+      }
+
+      function closeFolderModal() {
+        document.getElementById("folderModal").classList.remove("active");
+        document.getElementById("folderNameInput").value = "";
+      }
+
+      function createFolder() {
+        const name = document.getElementById("folderNameInput").value.trim();
+
+        if (!name) {
+          showAlert("Vui lòng nhập tên thư mục!", "error");
+          return;
+        }
+
+        if (folders.includes(name)) {
+          showAlert("Thư mục này đã tồn tại!", "error");
+          return;
+        }
+
+        folders.push(name);
+        localStorage.setItem("folders", JSON.stringify(folders));
+
+        updateFolderSelects();
+        displayFolders();
+        closeFolderModal();
+        showAlert("✅ Đã tạo thư mục mới!", "success");
+        addNotification(`📁 Đã tạo thư mục: ${name}`);
+      }
+
+      function openMergeFolderModal() {
+        const mergeFolder1 = document.getElementById("mergeFolder1");
+        const mergeFolder2 = document.getElementById("mergeFolder2");
+
+        mergeFolder1.innerHTML =
+          '<option value="">Chọn thư mục thứ nhất</option>';
+        mergeFolder2.innerHTML =
+          '<option value="">Chọn thư mục thứ hai</option>';
+
+        folders.forEach((folder) => {
+          mergeFolder1.innerHTML += `<option value="${folder}">${folder}</option>`;
+          mergeFolder2.innerHTML += `<option value="${folder}">${folder}</option>`;
+        });
+
+        document.getElementById("mergeFolderModal").classList.add("active");
+      }
+
+      function closeMergeFolderModal() {
+        document.getElementById("mergeFolderModal").classList.remove("active");
+        document.getElementById("mergedFolderName").value = "";
+      }
+
+      function mergeFolders() {
+        const folder1 = document.getElementById("mergeFolder1").value;
+        const folder2 = document.getElementById("mergeFolder2").value;
+        const newName = document
+          .getElementById("mergedFolderName")
+          .value.trim();
+
+        if (!folder1 || !folder2) {
+          showAlert("Vui lòng chọn cả hai thư mục!", "error");
+          return;
+        }
+
+        if (folder1 === folder2) {
+          showAlert("Vui lòng chọn hai thư mục khác nhau!", "error");
+          return;
+        }
+
+        if (!newName) {
+          showAlert("Vui lòng nhập tên thư mục mới!", "error");
+          return;
+        }
+
+        if (folders.includes(newName)) {
+          showAlert("Tên thư mục mới đã tồn tại!", "error");
+          return;
+        }
+
+        // Update all words in both folders to the new folder name
+        vocabData.forEach((vocab) => {
+          if (vocab.folder === folder1 || vocab.folder === folder2) {
+            vocab.folder = newName;
+          }
+        });
+
+        // Remove old folders and add new one
+        folders = folders.filter((f) => f !== folder1 && f !== folder2);
+        folders.push(newName);
+
+        localStorage.setItem("folders", JSON.stringify(folders));
+        saveData();
+        updateFolderSelects();
+        displayFolders();
+        closeMergeFolderModal();
+        showAlert("✅ Đã gộp thư mục thành công!", "success");
+        addNotification(
+          `🔄 Đã gộp thư mục ${folder1} và ${folder2} thành ${newName}`
+        );
+      }
+
+      function displayFolders() {
+        const list = document.getElementById("foldersList");
+
+        if (folders.length === 0) {
+          list.innerHTML =
+            '<p style="color: #999; padding: 20px;">Chưa có thư mục nào. Tạo thư mục mới để bắt đầu!</p>';
+          return;
+        }
+
+        list.innerHTML = folders
+          .map((folder, index) => {
+            const count = vocabData.filter((v) => v.folder === folder).length;
+            return `
+                    <div style="background: var(--bg-light); padding: 20px; border-radius: 10px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h3 style="color: var(--primary); margin-bottom: 5px;">📁 ${folder}</h3>
+                            <p style="color: #666;">${count} từ vựng</p>
+                        </div>
+                        <div>
+                            <button class="btn-secondary" onclick="openFolderDetail('${folder}')" style="margin-right: 10px;">👁️ Xem</button>
+                            <button class="btn-secondary" onclick="editFolderNamePrompt('${folder}', ${index})" style="margin-right: 10px;">✏️ Đổi tên</button>
+                            <button class="btn-danger" onclick="deleteFolder(${index})">🗑️ Xóa</button>
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      function openFolderDetail(folderName) {
+        currentEditingFolder = folderName;
+        document.getElementById(
+          "folderDetailTitle"
+        ).textContent = `📁 Chi Tiết Thư Mục: ${folderName}`;
+        document.getElementById("editFolderName").value = folderName;
+
+        const folderVocab = vocabData.filter((v) => v.folder === folderName);
+        const list = document.getElementById("folderVocabList");
+
+        if (folderVocab.length === 0) {
+          list.innerHTML =
+            '<p style="text-align: center; padding: 20px; color: #999;">Thư mục này chưa có từ vựng nào.</p>';
+        } else {
+          list.innerHTML = folderVocab
+            .map(
+              (vocab) => `
+                    <div class="folder-vocab-item">
+                        <div>
+                            <strong>${vocab.english}</strong> - ${
+                vocab.vietnamese
+              }
+                            <span class="difficulty-badge difficulty-${
+                              vocab.difficulty
+                            }" style="margin-left: 10px;">
+                                ${
+                                  vocab.difficulty === "easy"
+                                    ? "Dễ"
+                                    : vocab.difficulty === "medium"
+                                    ? "TB"
+                                    : "Khó"
+                                }
+                            </span>
+                        </div>
+                    </div>
+                `
+            )
+            .join("");
+        }
+
+        document.getElementById("folderDetailModal").classList.add("active");
+      }
+
+      function closeFolderDetailModal() {
+        document.getElementById("folderDetailModal").classList.remove("active");
+      }
+
+      function editFolderNamePrompt(oldName, index) {
+        const newName = prompt(`Đổi tên thư mục "${oldName}" thành:`, oldName);
+        if (newName && newName.trim() && newName !== oldName) {
+          if (folders.includes(newName)) {
+            showAlert("Tên thư mục đã tồn tại!", "error");
+            return;
+          }
+
+          // Update folder name in folders array
+          folders[index] = newName;
+
+          // Update folder name in all vocab items
+          vocabData.forEach((vocab) => {
+            if (vocab.folder === oldName) {
+              vocab.folder = newName;
+            }
+          });
+
+          localStorage.setItem("folders", JSON.stringify(folders));
+          saveData();
+          updateFolderSelects();
+          displayFolders();
+          showAlert("✅ Đã đổi tên thư mục!", "success");
+        }
+      }
+
+      function updateFolderName() {
+        const newName = document.getElementById("editFolderName").value.trim();
+        if (!newName) {
+          showAlert("Vui lòng nhập tên thư mục!", "error");
+          return;
+        }
+
+        if (newName === currentEditingFolder) {
+          showAlert("Tên thư mục không thay đổi!", "error");
+          return;
+        }
+
+        if (folders.includes(newName)) {
+          showAlert("Tên thư mục đã tồn tại!", "error");
+          return;
+        }
+
+        const oldName = currentEditingFolder;
+        const folderIndex = folders.indexOf(oldName);
+
+        if (folderIndex !== -1) {
+          // Update folder name in folders array
+          folders[folderIndex] = newName;
+
+          // Update folder name in all vocab items
+          vocabData.forEach((vocab) => {
+            if (vocab.folder === oldName) {
+              vocab.folder = newName;
+            }
+          });
+
+          localStorage.setItem("folders", JSON.stringify(folders));
+          saveData();
+          updateFolderSelects();
+          displayFolders();
+          closeFolderDetailModal();
+          showAlert("✅ Đã đổi tên thư mục!", "success");
+        }
+      }
+
+      function deleteFolder(index) {
+        if (
+          confirm(
+            "Xóa thư mục sẽ không xóa các từ vựng bên trong. Bạn có chắc?"
+          )
+        ) {
+          const folderName = folders[index];
+          folders.splice(index, 1);
+          localStorage.setItem("folders", JSON.stringify(folders));
+          updateFolderSelects();
+          displayFolders();
+          showAlert("✅ Đã xóa thư mục!", "success");
+          addNotification(`🗑️ Đã xóa thư mục: ${folderName}`);
+        }
+      }
+
+      function updateFolderSelects() {
+        const selects = [
+          "folderSelect",
+          "bulkFolderSelect",
+          "fileFolderSelect",
+          "filterFolder",
+          "testFolder",
+          "exportFolderSelect",
+          "bulkActionFolder",
+        ];
+
+        selects.forEach((id) => {
+          const select = document.getElementById(id);
+          const currentValue = select.value;
+          const isFilter =
+            id === "filterFolder" ||
+            id === "testFolder" ||
+            id === "exportFolderSelect" ||
+            id === "bulkActionFolder";
+
+          select.innerHTML = isFilter
+            ? '<option value="">Tất cả thư mục</option>'
+            : '<option value="">Chọn thư mục (tùy chọn)</option>';
+
+          folders.forEach((folder) => {
+            select.innerHTML += `<option value="${folder}">${folder}</option>`;
+          });
+
+          select.value = currentValue;
+        });
+      }
+
+      // Test functions
+      function showTestMode(mode) {
+        currentTest.mode = mode;
+        document
+          .querySelectorAll("#test .tab-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+      }
+
+      function startTest() {
+        const folderFilter = document.getElementById("testFolder").value;
+        const difficultyFilter =
+          document.getElementById("testDifficulty").value;
+
+        let words = vocabData.filter((v) => {
+          const matchFolder = !folderFilter || v.folder === folderFilter;
+          const matchDifficulty =
+            !difficultyFilter || v.difficulty === difficultyFilter;
+          return matchFolder && matchDifficulty;
+        });
+
+        if (currentTest.mode === "spaced") {
+          words = words
+            .filter((v) => v.nextReview <= Date.now())
+            .sort((a, b) => a.nextReview - b.nextReview);
+          // Allow multiple spaced repetition tests by not limiting words
+        }
+
+        if (words.length < 1) {
+          showAlert("Không có từ vựng nào để làm test!", "error");
+          return;
+        }
+
+        if (
+          (currentTest.mode === "quiz" || currentTest.mode === "reverse") &&
+          words.length < 4
+        ) {
+          showAlert(
+            "Cần ít nhất 4 từ vựng để làm test dạng trắc nghiệm!",
+            "error"
+          );
+          return;
+        }
+
+        words = words.sort(() => Math.random() - 0.5);
+
+        currentTest.words = words;
+        currentTest.currentIndex = 0;
+        currentTest.score = 0;
+        currentTest.wrongAnswers = [];
+        currentTest.userAnswers = [];
+
+        document.getElementById("testSetup").style.display = "none";
+        document.getElementById("testContent").style.display = "block";
+        document.getElementById("testResult").style.display = "none";
+
+        showQuestion();
+      }
+
+      function showQuestion() {
+        const word = currentTest.words[currentTest.currentIndex];
+        const progress =
+          ((currentTest.currentIndex + 1) / currentTest.words.length) * 100;
+
+        document.getElementById("progressBar").style.width = progress + "%";
+        document.getElementById("testScore").textContent = `Câu ${
+          currentTest.currentIndex + 1
+        }/${currentTest.words.length} - Điểm: ${currentTest.score}`;
+
+        const questionDiv = document.getElementById("testQuestion");
+
+        if (currentTest.mode === "flashcard") {
+          questionDiv.innerHTML = `
+                    <div class="flashcard" id="flashcard" onclick="document.getElementById('flashcard').classList.toggle('flipped')">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                ${word.english}
+                                <div style="font-size: 16px; margin-top: 20px; opacity: 0.8;">Click để lật</div>
+                            </div>
+                            <div class="flashcard-back">
+                                ${word.vietnamese}
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <button class="btn-success" onclick="flashcardCorrect()">✅ Biết rồi</button>
+                        <button class="btn-danger" onclick="flashcardWrong()">❌ Chưa biết</button>
+                    </div>
+                `;
+        } else if (currentTest.mode === "fill-in-blank") {
+          const hint = settings.enableHints ? generateHint(word.english) : "";
+          questionDiv.innerHTML = `
+                    <div class="fill-in-blank-container">
+                        <div class="fill-in-blank-question">
+                            Tiếng Việt: <strong>${word.vietnamese}</strong>
+                        </div>
+                        ${
+                          hint
+                            ? `<div class="hint-text">💡 Gợi ý: ${hint}</div>`
+                            : ""
+                        }
+                        <input type="text" class="fill-in-blank-input" id="fillInAnswer" placeholder="Nhập từ tiếng Anh" autocomplete="off">
+                        <div style="margin-top: 20px;">
+                            <button class="btn-primary" onclick="checkFillInAnswer()">Kiểm tra (Enter)</button>
+                        </div>
+                    </div>
+                `;
+          // Focus on input
+          setTimeout(
+            () => document.getElementById("fillInAnswer").focus(),
+            100
+          );
+        } else {
+          const isReverse = currentTest.mode === "reverse";
+          const question = isReverse ? word.vietnamese : word.english;
+          const correctAnswer = isReverse ? word.english : word.vietnamese;
+
+          if (
+            settings.autoPlaySound &&
+            !isReverse &&
+            currentTest.mode !== "fill-in-blank"
+          ) {
+            setTimeout(() => speakWord(word.english), 500);
+          }
+
+          let wrongAnswers = [];
+          let attempts = 0;
+          while (wrongAnswers.length < 3 && attempts < 100) {
+            const randomWord =
+              currentTest.words[
+                Math.floor(Math.random() * currentTest.words.length)
+              ];
+            const answer = isReverse
+              ? randomWord.english
+              : randomWord.vietnamese;
+
+            if (answer !== correctAnswer && !wrongAnswers.includes(answer)) {
+              wrongAnswers.push(answer);
+            }
+            attempts++;
+          }
+
+          const allAnswers = [...wrongAnswers, correctAnswer].sort(
+            () => Math.random() - 0.5
+          );
+
+          questionDiv.innerHTML = `
+                    <div class="question-card">
+                        <div class="question-word">
+                            ${question}
+                            ${
+                              !isReverse
+                                ? `<button class="speak-btn" onclick="speakWord('${word.english.replace(
+                                    /'/g,
+                                    "\\'"
+                                  )}')">🔊</button>`
+                                : ""
+                            }
+                        </div>
+                        <div class="answers-grid">
+                            ${allAnswers
+                              .map(
+                                (answer) =>
+                                  `<button class="answer-btn" onclick="checkAnswer('${answer.replace(
+                                    /'/g,
+                                    "\\'"
+                                  )}', '${correctAnswer.replace(
+                                    /'/g,
+                                    "\\'"
+                                  )}')">${answer}</button>`
+                              )
+                              .join("")}
+                        </div>
+                    </div>
+                `;
+        }
+      }
+
+      function generateHint(word) {
+        // Show first 60% of the word as hint
+        const hintLength = Math.max(1, Math.floor(word.length * 0.6));
+        return (
+          word.substring(0, hintLength) + "_".repeat(word.length - hintLength)
+        );
+      }
+
+      function checkFillInAnswer() {
+        const userAnswer = document
+          .getElementById("fillInAnswer")
+          .value.trim()
+          .toLowerCase();
+        const correctAnswer =
+          currentTest.words[currentTest.currentIndex].english.toLowerCase();
+
+        const word = currentTest.words[currentTest.currentIndex];
+
+        // Store user answer for review
+        currentTest.userAnswers.push({
+          word: word,
+          userAnswer: userAnswer,
+          correctAnswer: correctAnswer,
+          isCorrect: userAnswer === correctAnswer,
+        });
+
+        if (userAnswer === correctAnswer) {
+          currentTest.score++;
+          word.reviewCount++;
+          word.lastReviewed = Date.now();
+          word.nextReview = Date.now() + word.reviewCount * 86400000;
+          showAlert("✅ Chính xác!", "success");
+        } else {
+          currentTest.wrongAnswers.push(word);
+          word.nextReview = Date.now() + 3600000; // Review again in 1 hour
+          showAlert(`❌ Sai rồi! Đáp án đúng là: ${correctAnswer}`, "error");
+        }
+
+        setTimeout(nextQuestion, 1500);
+      }
+
+      function checkAnswer(selected, correct) {
+        const buttons = document.querySelectorAll(".answer-btn");
+        buttons.forEach((btn) => {
+          btn.disabled = true;
+          if (btn.textContent === correct) {
+            btn.classList.add("correct");
+          }
+          if (btn.textContent === selected && selected !== correct) {
+            btn.classList.add("incorrect");
+          }
+        });
+
+        const word = currentTest.words[currentTest.currentIndex];
+
+        // Store user answer for review
+        currentTest.userAnswers.push({
+          word: word,
+          userAnswer: selected,
+          correctAnswer: correct,
+          isCorrect: selected === correct,
+        });
+
+        if (selected === correct) {
+          currentTest.score++;
+          word.reviewCount++;
+          word.lastReviewed = Date.now();
+          word.nextReview = Date.now() + word.reviewCount * 86400000;
+        } else {
+          currentTest.wrongAnswers.push(word);
+          word.nextReview = Date.now() + 3600000; // Review again in 1 hour
+        }
+
+        setTimeout(nextQuestion, 1500);
+      }
+
+      function flashcardCorrect() {
+        const word = currentTest.words[currentTest.currentIndex];
+        currentTest.score++;
+        word.reviewCount++;
+        word.lastReviewed = Date.now();
+        word.nextReview = Date.now() + word.reviewCount * 86400000;
+
+        // Store user answer for review
+        currentTest.userAnswers.push({
+          word: word,
+          userAnswer: "Đã biết",
+          correctAnswer: word.english,
+          isCorrect: true,
+        });
+
+        nextQuestion();
+      }
+
+      function flashcardWrong() {
+        const word = currentTest.words[currentTest.currentIndex];
+        currentTest.wrongAnswers.push(word);
+        word.nextReview = Date.now() + 3600000;
+
+        // Store user answer for review
+        currentTest.userAnswers.push({
+          word: word,
+          userAnswer: "Chưa biết",
+          correctAnswer: word.english,
+          isCorrect: false,
+        });
+
+        nextQuestion();
+      }
+
+      function nextQuestion() {
+        currentTest.currentIndex++;
+
+        if (currentTest.currentIndex >= currentTest.words.length) {
+          finishTest();
+        } else {
+          showQuestion();
+        }
+      }
+
+      function finishTest() {
+        const percentage = (
+          (currentTest.score / currentTest.words.length) *
+          100
+        ).toFixed(1);
+
+        document.getElementById("testContent").style.display = "none";
+        document.getElementById("testResult").style.display = "block";
+        document.getElementById(
+          "finalScore"
+        ).textContent = `Điểm: ${currentTest.score}/${currentTest.words.length} (${percentage}%)`;
+
+        // Show wrong answers review for fill-in-blank mode
+        if (
+          currentTest.mode === "fill-in-blank" &&
+          currentTest.wrongAnswers.length > 0
+        ) {
+          const reviewDiv = document.getElementById("wrongAnswersReview");
+          reviewDiv.innerHTML = "<h3>📝 Các từ bạn đã nhập sai:</h3>";
+
+          currentTest.userAnswers.forEach((answer, index) => {
+            if (!answer.isCorrect) {
+              reviewDiv.innerHTML += `
+                            <div class="wrong-answer-review">
+                                <strong>${answer.word.vietnamese}</strong><br>
+                                Bạn nhập: <span style="color: var(--danger);">${answer.userAnswer}</span><br>
+                                Đáp án đúng: <span style="color: var(--success);">${answer.correctAnswer}</span>
+                            </div>
+                        `;
+            }
+          });
+        }
+
+        testResults.totalTests++;
+        if (currentTest.score > testResults.bestScore) {
+          testResults.bestScore = currentTest.score;
+        }
+
+        const today = new Date().toISOString().split("T")[0];
+        if (!testResults.history) testResults.history = [];
+        testResults.history.push({
+          date: today,
+          score: currentTest.score,
+          total: currentTest.words.length,
+          mode: currentTest.mode,
+        });
+
+        testResults.wrongWords = [
+          ...new Set([...testResults.wrongWords, ...currentTest.wrongAnswers]),
+        ];
+
+        localStorage.setItem("testResults", JSON.stringify(testResults));
+        saveData();
+        updateEfforts();
+        updateStreak();
+        checkAchievements();
+
+        addNotification(
+          `🎉 Hoàn thành test! Điểm: ${currentTest.score}/${currentTest.words.length}`
+        );
+      }
+
+      function reviewWrongAnswers() {
+        if (currentTest.wrongAnswers.length === 0) {
+          showAlert("Bạn đã trả lời đúng tất cả!", "success");
+          return;
+        }
+
+        currentTest.words = currentTest.wrongAnswers;
+        currentTest.currentIndex = 0;
+        currentTest.score = 0;
+        currentTest.wrongAnswers = [];
+        currentTest.userAnswers = [];
+
+        document.getElementById("testResult").style.display = "none";
+        document.getElementById("testContent").style.display = "block";
+        showQuestion();
+      }
+
+      function exitTest() {
+        document.getElementById("testSetup").style.display = "block";
+        document.getElementById("testContent").style.display = "none";
+        document.getElementById("testResult").style.display = "none";
+      }
+
+      // Statistics
+      function updateStatistics() {
+        document.getElementById("totalVocabStat").textContent =
+          vocabData.length;
+        document.getElementById("totalTestsStat").textContent =
+          testResults.totalTests;
+
+        const avgScore =
+          testResults.history && testResults.history.length > 0
+            ? (
+                testResults.history.reduce(
+                  (sum, h) => sum + (h.score / h.total) * 100,
+                  0
+                ) / testResults.history.length
+              ).toFixed(1)
+            : 0;
+        document.getElementById("averageScoreStat").textContent =
+          avgScore + "%";
+
+        updateProgressChart();
+        updateDifficultyChart();
+      }
+
+      function updateProgressChart() {
+        const canvas = document.getElementById("progressChart");
+        const ctx = canvas.getContext("2d");
+        const width = canvas.parentElement.clientWidth;
+        const height = 250;
+        canvas.width = width;
+        canvas.height = height;
+
+        const last7Days = [];
+        for (let i = 6; i >= 0; i--) {
+          const date = new Date(Date.now() - i * 86400000);
+          const dateStr = date.toISOString().split("T")[0];
+          const dayTests = testResults.history
+            ? testResults.history.filter((h) => h.date === dateStr)
+            : [];
+          const avgScore =
+            dayTests.length > 0
+              ? dayTests.reduce(
+                  (sum, t) => sum + (t.score / t.total) * 100,
+                  0
+                ) / dayTests.length
+              : 0;
+          last7Days.push({
+            date: date.toLocaleDateString("vi-VN", { weekday: "short" }),
+            score: avgScore,
+          });
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        const padding = 40;
+        const chartWidth = width - padding * 2;
+        const chartHeight = height - padding * 2;
+        const barWidth = chartWidth / 7 - 10;
+
+        ctx.fillStyle = "#e0e0e0";
+        ctx.fillRect(padding, padding, chartWidth, chartHeight);
+
+        last7Days.forEach((day, i) => {
+          const x = padding + i * (chartWidth / 7) + 5;
+          const barHeight = (day.score / 100) * chartHeight;
+          const y = padding + chartHeight - barHeight;
+
+          const gradient = ctx.createLinearGradient(
+            0,
+            y,
+            0,
+            padding + chartHeight
+          );
+          gradient.addColorStop(0, "#667eea");
+          gradient.addColorStop(1, "#764ba2");
+
+          ctx.fillStyle = gradient;
+          ctx.fillRect(x, y, barWidth, barHeight);
+
+          ctx.fillStyle = "#333";
+          ctx.font = "12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(day.date, x + barWidth / 2, height - 10);
+
+          if (day.score > 0) {
+            ctx.fillText(day.score.toFixed(0) + "%", x + barWidth / 2, y - 5);
+          }
+        });
+      }
+
+      function updateDifficultyChart() {
+        const easy = vocabData.filter((v) => v.difficulty === "easy").length;
+        const medium = vocabData.filter(
+          (v) => v.difficulty === "medium"
+        ).length;
+        const hard = vocabData.filter((v) => v.difficulty === "hard").length;
+        const total = vocabData.length || 1;
+
+        document.getElementById("difficultyChart").innerHTML = `
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: bold; color: #10b981;">${easy}</div>
+                    <div>Dễ (${((easy / total) * 100).toFixed(0)}%)</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: bold; color: #f59e0b;">${medium}</div>
+                    <div>Trung bình (${((medium / total) * 100).toFixed(
+                      0
+                    )}%)</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: bold; color: #ef4444;">${hard}</div>
+                    <div>Khó (${((hard / total) * 100).toFixed(0)}%)</div>
+                </div>
+            `;
+      }
+
+      // Achievements
+      function checkAchievements() {
+        let newAchievements = [];
+
+        // Original achievements
+        if (!achievements.firstWord && vocabData.length >= 1) {
+          achievements.firstWord = true;
+          newAchievements.push("🎉 Từ đầu tiên!");
+        }
+        if (!achievements.first10Words && vocabData.length >= 10) {
+          achievements.first10Words = true;
+          newAchievements.push("📚 10 từ vựng!");
+        }
+        if (!achievements.first50Words && vocabData.length >= 50) {
+          achievements.first50Words = true;
+          newAchievements.push("🌟 50 từ vựng!");
+        }
+        if (!achievements.first100Words && vocabData.length >= 100) {
+          achievements.first100Words = true;
+          newAchievements.push("🏆 100 từ vựng!");
+        }
+        if (!achievements.firstTest && testResults.totalTests >= 1) {
+          achievements.firstTest = true;
+          newAchievements.push("✅ Test đầu tiên!");
+        }
+        if (!achievements.perfectScore && testResults.history) {
+          const hasPerfect = testResults.history.some(
+            (h) => h.score === h.total && h.total >= 5
+          );
+          if (hasPerfect) {
+            achievements.perfectScore = true;
+            newAchievements.push("💯 Điểm tuyệt đối!");
+          }
+        }
+        if (!achievements.streak7Days && streak.count >= 7) {
+          achievements.streak7Days = true;
+          newAchievements.push("🔥 Streak 7 ngày!");
+        }
+        if (!achievements.streak30Days && streak.count >= 30) {
+          achievements.streak30Days = true;
+          newAchievements.push("🔥🔥 Streak 30 ngày!");
+        }
+        if (!achievements.testMaster && testResults.totalTests >= 10) {
+          achievements.testMaster = true;
+          newAchievements.push("🧠 Bậc thầy test!");
+        }
+        if (!achievements.vocabularyKing && vocabData.length >= 200) {
+          achievements.vocabularyKing = true;
+          newAchievements.push("👑 Vua từ vựng!");
+        }
+        if (!achievements.perfectWeek && testResults.history) {
+          const last7Days = [];
+          for (let i = 0; i < 7; i++) {
+            const date = new Date(Date.now() - i * 86400000)
+              .toISOString()
+              .split("T")[0];
+            last7Days.push(date);
+          }
+          const perfectDays = last7Days.filter((date) =>
+            testResults.history.some(
+              (h) => h.date === date && h.score === h.total
+            )
+          ).length;
+          if (perfectDays >= 5) {
+            achievements.perfectWeek = true;
+            newAchievements.push("⭐ Tuần hoàn hảo!");
+          }
+        }
+        if (!achievements.studyMarathon && userEfforts.totalDays >= 30) {
+          achievements.studyMarathon = true;
+          newAchievements.push("🏃‍♂️ Marathon học tập!");
+        }
+        if (!achievements.speedDemon && testResults.history) {
+          const fastTests = testResults.history.filter((h) => {
+            return h.total >= 10 && h.mode !== "flashcard";
+          }).length;
+          if (fastTests >= 5) {
+            achievements.speedDemon = true;
+            newAchievements.push("⚡ Tốc độ thần tốc!");
+          }
+        }
+
+        // New achievements
+        if (
+          !achievements.grammarMaster &&
+          vocabData.filter(
+            (v) => v.english.includes("ing") || v.english.includes("ed")
+          ).length >= 20
+        ) {
+          achievements.grammarMaster = true;
+          newAchievements.push("📖 Bậc thầy ngữ pháp!");
+        }
+        if (
+          !achievements.pronunciationPro &&
+          testResults.history &&
+          testResults.history.filter((h) => h.mode === "fill-in-blank")
+            .length >= 10
+        ) {
+          achievements.pronunciationPro = true;
+          newAchievements.push("🎤 Chuyên gia phát âm!");
+        }
+        if (!achievements.dailyChampion && streak.count >= 5) {
+          achievements.dailyChampion = true;
+          newAchievements.push("🏆 Nhà vô địch hàng ngày!");
+        }
+        if (!achievements.weekendLearner && testResults.history) {
+          const weekendTests = testResults.history.filter((h) => {
+            const date = new Date(h.date);
+            return date.getDay() === 0 || date.getDay() === 6; // Sunday or Saturday
+          }).length;
+          if (weekendTests >= 5) {
+            achievements.weekendLearner = true;
+            newAchievements.push("📅 Học cuối tuần!");
+          }
+        }
+        if (!achievements.earlyBird && testResults.history) {
+          const earlyTests = testResults.history.filter((h) => {
+            // Assuming tests taken before 8 AM
+            return true; // Simplified check
+          }).length;
+          if (earlyTests >= 5) {
+            achievements.earlyBird = true;
+            newAchievements.push("🌅 Chim sớm!");
+          }
+        }
+        if (!achievements.nightOwl && testResults.history) {
+          const nightTests = testResults.history.filter((h) => {
+            // Assuming tests taken after 10 PM
+            return true; // Simplified check
+          }).length;
+          if (nightTests >= 5) {
+            achievements.nightOwl = true;
+            newAchievements.push("🦉 Cú đêm!");
+          }
+        }
+        if (!achievements.consistencyKing && userEfforts.currentStreak >= 14) {
+          achievements.consistencyKing = true;
+          newAchievements.push("👑 Vua kiên trì!");
+        }
+        if (!achievements.speedReader && testResults.history) {
+          const readingTests = testResults.history.filter(
+            (h) => h.mode === "flashcard"
+          ).length;
+          if (readingTests >= 15) {
+            achievements.speedReader = true;
+            newAchievements.push("📖 Đọc nhanh!");
+          }
+        }
+        if (
+          !achievements.memoryMaster &&
+          vocabData.filter((v) => v.reviewCount >= 5).length >= 20
+        ) {
+          achievements.memoryMaster = true;
+          newAchievements.push("🧠 Bậc thầy trí nhớ!");
+        }
+        if (!achievements.polyglot && vocabData.length >= 300) {
+          achievements.polyglot = true;
+          newAchievements.push("🌍 Đa ngôn ngữ!");
+        }
+        if (!achievements.vocabularyCollector && vocabData.length >= 500) {
+          achievements.vocabularyCollector = true;
+          newAchievements.push("📚 Nhà sưu tập từ vựng!");
+        }
+        if (!achievements.testAddict && testResults.totalTests >= 25) {
+          achievements.testAddict = true;
+          newAchievements.push("📝 Nghiện test!");
+        }
+        if (!achievements.perfectMonth && streak.count >= 30) {
+          achievements.perfectMonth = true;
+          newAchievements.push("📆 Tháng hoàn hảo!");
+        }
+        if (!achievements.studyStreak && userEfforts.totalDays >= 60) {
+          achievements.studyStreak = true;
+          newAchievements.push("🔥 Chuỗi học tập!");
+        }
+        if (
+          !achievements.challengeCompleted &&
+          Object.values(achievements).filter((a) => a).length >= 20
+        ) {
+          achievements.challengeCompleted = true;
+          newAchievements.push("🎊 Hoàn thành thử thách!");
+        }
+
+        if (newAchievements.length > 0) {
+          localStorage.setItem("achievements", JSON.stringify(achievements));
+          newAchievements.forEach((ach) => {
+            addNotification(`🏅 Thành tích mới: ${ach}`);
+            showAlert(`🏅 ${ach}`, "success");
+          });
+        }
+      }
+
+      function displayAchievements() {
+        const achievementsList = [
+          // Original achievements
+          {
+            id: "firstWord",
+            icon: "🎉",
+            name: "Từ đầu tiên",
+            desc: "Thêm từ vựng đầu tiên",
+          },
+          {
+            id: "first10Words",
+            icon: "📚",
+            name: "10 từ vựng",
+            desc: "Có 10 từ vựng",
+          },
+          {
+            id: "first50Words",
+            icon: "🌟",
+            name: "50 từ vựng",
+            desc: "Có 50 từ vựng",
+          },
+          {
+            id: "first100Words",
+            icon: "🏆",
+            name: "100 từ vựng",
+            desc: "Có 100 từ vựng",
+          },
+          {
+            id: "firstTest",
+            icon: "✅",
+            name: "Test đầu tiên",
+            desc: "Hoàn thành test đầu tiên",
+          },
+          {
+            id: "perfectScore",
+            icon: "💯",
+            name: "Điểm tuyệt đối",
+            desc: "Đạt 100% trong 1 test",
+          },
+          {
+            id: "streak7Days",
+            icon: "🔥",
+            name: "Streak 7 ngày",
+            desc: "Học liên tục 7 ngày",
+          },
+          {
+            id: "streak30Days",
+            icon: "🔥🔥",
+            name: "Streak 30 ngày",
+            desc: "Học liên tục 30 ngày",
+          },
+          {
+            id: "testMaster",
+            icon: "🧠",
+            name: "Bậc thầy test",
+            desc: "Hoàn thành 10 bài test",
+          },
+          {
+            id: "vocabularyKing",
+            icon: "👑",
+            name: "Vua từ vựng",
+            desc: "Có 200 từ vựng",
+          },
+          {
+            id: "perfectWeek",
+            icon: "⭐",
+            name: "Tuần hoàn hảo",
+            desc: "5/7 ngày đạt điểm tuyệt đối",
+          },
+          {
+            id: "studyMarathon",
+            icon: "🏃‍♂️",
+            name: "Marathon học tập",
+            desc: "Học liên tục 30 ngày",
+          },
+          {
+            id: "speedDemon",
+            icon: "⚡",
+            name: "Tốc độ thần tốc",
+            desc: "Hoàn thành 5 test nhanh",
+          },
+          // New achievements
+          {
+            id: "grammarMaster",
+            icon: "📖",
+            name: "Bậc thầy ngữ pháp",
+            desc: "20 từ có đuôi ing/ed",
+          },
+          {
+            id: "pronunciationPro",
+            icon: "🎤",
+            name: "Chuyên gia phát âm",
+            desc: "10 test điền từ",
+          },
+          {
+            id: "dailyChampion",
+            icon: "🏆",
+            name: "Nhà vô địch",
+            desc: "Streak 5 ngày",
+          },
+          {
+            id: "weekendLearner",
+            icon: "📅",
+            name: "Học cuối tuần",
+            desc: "5 test cuối tuần",
+          },
+          {
+            id: "earlyBird",
+            icon: "🌅",
+            name: "Chim sớm",
+            desc: "5 test buổi sáng",
+          },
+          {
+            id: "nightOwl",
+            icon: "🦉",
+            name: "Cú đêm",
+            desc: "5 test buổi tối",
+          },
+          {
+            id: "consistencyKing",
+            icon: "👑",
+            name: "Vua kiên trì",
+            desc: "Streak 14 ngày",
+          },
+          {
+            id: "speedReader",
+            icon: "📖",
+            name: "Đọc nhanh",
+            desc: "15 test flashcard",
+          },
+          {
+            id: "memoryMaster",
+            icon: "🧠",
+            name: "Bậc thầy trí nhớ",
+            desc: "20 từ ôn 5 lần",
+          },
+          {
+            id: "polyglot",
+            icon: "🌍",
+            name: "Đa ngôn ngữ",
+            desc: "300 từ vựng",
+          },
+          {
+            id: "vocabularyCollector",
+            icon: "📚",
+            name: "Nhà sưu tập",
+            desc: "500 từ vựng",
+          },
+          {
+            id: "testAddict",
+            icon: "📝",
+            name: "Nghiện test",
+            desc: "25 bài test",
+          },
+          {
+            id: "perfectMonth",
+            icon: "📆",
+            name: "Tháng hoàn hảo",
+            desc: "Streak 30 ngày",
+          },
+          {
+            id: "studyStreak",
+            icon: "🔥",
+            name: "Chuỗi học tập",
+            desc: "60 ngày học",
+          },
+          {
+            id: "challengeCompleted",
+            icon: "🎊",
+            name: "Hoàn thành",
+            desc: "Mở 20 thành tích",
+          },
+        ];
+
+        document.getElementById("achievementsGrid").innerHTML = achievementsList
+          .map((ach) => {
+            const unlocked = achievements[ach.id];
+            return `
+                    <div class="achievement-card ${unlocked ? "unlocked" : ""}">
+                        <div class="achievement-icon">${ach.icon}</div>
+                        <div style="font-weight: bold; margin-bottom: 5px;">${
+                          ach.name
+                        }</div>
+                        <div style="font-size: 12px; opacity: 0.8;">${
+                          ach.desc
+                        }</div>
+                        ${
+                          unlocked
+                            ? '<div style="margin-top: 10px; color: gold;">✓ ĐÃ MỞ KHÓA</div>'
+                            : '<div style="margin-top: 10px; opacity: 0.5;">🔒 Chưa mở</div>'
+                        }
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      // Efforts tracking
+      function updateEfforts() {
+        // Update user efforts data
+        userEfforts.totalDays = streak.count;
+        userEfforts.totalWordsLearned = vocabData.length;
+        userEfforts.currentStreak = streak.count;
+
+        // Calculate total study time (rough estimate)
+        userEfforts.totalTime = testResults.totalTests * 5; // 5 minutes per test as estimate
+
+        // Update UI
+        document.getElementById("totalDays").textContent =
+          userEfforts.totalDays;
+        document.getElementById("totalWordsLearned").textContent =
+          userEfforts.totalWordsLearned;
+        document.getElementById("totalTime").textContent =
+          userEfforts.totalTime;
+        document.getElementById("currentStreak").textContent =
+          userEfforts.currentStreak;
+
+        // Update efforts chart
+        updateEffortsChart();
+
+        // Update goals achieved
+        updateGoalsAchieved();
+
+        localStorage.setItem("userEfforts", JSON.stringify(userEfforts));
+      }
+
+      function updateEffortsChart() {
+        const canvas = document.getElementById("effortsChart");
+        const ctx = canvas.getContext("2d");
+        const width = canvas.parentElement.clientWidth;
+        const height = 250;
+        canvas.width = width;
+        canvas.height = height;
+
+        // Generate dummy data for last 30 days
+        const last30Days = [];
+        for (let i = 29; i >= 0; i--) {
+          const date = new Date(Date.now() - i * 86400000);
+          const dateStr = date.toISOString().split("T")[0];
+          const dayTests = testResults.history
+            ? testResults.history.filter((h) => h.date === dateStr)
+            : [];
+          const wordsStudied = dayTests.reduce(
+            (sum, test) => sum + test.total,
+            0
+          );
+
+          last30Days.push({
+            date: date.toLocaleDateString("vi-VN", {
+              day: "numeric",
+              month: "short",
+            }),
+            words: wordsStudied,
+            tests: dayTests.length,
+          });
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        const padding = 40;
+        const chartWidth = width - padding * 2;
+        const chartHeight = height - padding * 2;
+
+        // Draw grid lines
+        ctx.strokeStyle = "#e0e0e0";
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 5; i++) {
+          const y = padding + (chartHeight / 5) * i;
+          ctx.beginPath();
+          ctx.moveTo(padding, y);
+          ctx.lineTo(padding + chartWidth, y);
+          ctx.stroke();
+        }
+
+        // Find max value for scaling
+        const maxWords = Math.max(...last30Days.map((d) => d.words), 10);
+
+        // Draw words studied line
+        ctx.strokeStyle = "#667eea";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+
+        last30Days.forEach((day, i) => {
+          const x = padding + (i / (last30Days.length - 1)) * chartWidth;
+          const y =
+            padding + chartHeight - (day.words / maxWords) * chartHeight;
+
+          if (i === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        });
+
+        ctx.stroke();
+
+        // Draw points
+        ctx.fillStyle = "#667eea";
+        last30Days.forEach((day, i) => {
+          const x = padding + (i / (last30Days.length - 1)) * chartWidth;
+          const y =
+            padding + chartHeight - (day.words / maxWords) * chartHeight;
+
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Draw labels
+        ctx.fillStyle = "#333";
+        ctx.font = "10px sans-serif";
+        ctx.textAlign = "center";
+
+        // Only show every 5th label to avoid clutter
+        for (let i = 0; i < last30Days.length; i += 5) {
+          const x = padding + (i / (last30Days.length - 1)) * chartWidth;
+          ctx.fillText(last30Days[i].date, x, height - 10);
+        }
+
+        // Draw legend
+        ctx.fillStyle = "#667eea";
+        ctx.fillRect(padding, 10, 15, 15);
+        ctx.fillStyle = "#333";
+        ctx.font = "12px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("Từ vựng đã học", padding + 20, 20);
+      }
+
+      function updateGoalsAchieved() {
+        const goalsContainer = document.getElementById("goalsAchieved");
+        const goals = [
+          { name: "Học 7 ngày liên tiếp", achieved: streak.count >= 7 },
+          { name: "Đạt 100 từ vựng", achieved: vocabData.length >= 100 },
+          {
+            name: "Hoàn thành 10 bài test",
+            achieved: testResults.totalTests >= 10,
+          },
+          {
+            name: "Đạt điểm tuyệt đối",
+            achieved:
+              testResults.history &&
+              testResults.history.some((h) => h.score === h.total),
+          },
+          { name: "Học 30 ngày", achieved: userEfforts.totalDays >= 30 },
+          { name: "Học 500 từ vựng", achieved: vocabData.length >= 500 },
+        ];
+
+        goalsContainer.innerHTML = goals
+          .map(
+            (goal) => `
+                <div style="background: ${
+                  goal.achieved
+                    ? "linear-gradient(135deg, #10b981 0%, #059669 100%)"
+                    : "var(--bg-light)"
+                }; 
+                            color: ${
+                              goal.achieved ? "white" : "var(--text-dark)"
+                            }; 
+                            padding: 15px; border-radius: 8px; text-align: center;">
+                    <div style="font-weight: bold; margin-bottom: 5px;">${
+                      goal.name
+                    }</div>
+                    <div>${goal.achieved ? "✅ Đã đạt" : "🔄 Chưa đạt"}</div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      // Export & Import
+      function exportData(format) {
+        if (vocabData.length === 0) {
+          showAlert("Không có dữ liệu để xuất!", "error");
+          return;
+        }
+
+        const folderFilter =
+          document.getElementById("exportFolderSelect").value;
+        let dataToExport = vocabData;
+
+        if (folderFilter) {
+          dataToExport = vocabData.filter((v) => v.folder === folderFilter);
+          if (dataToExport.length === 0) {
+            showAlert("Thư mục được chọn không có từ vựng nào!", "error");
+            return;
+          }
+        }
+
+        let content = "";
+        let filename = "";
+        let type = "";
+
+        if (format === "json") {
+          content = JSON.stringify(
+            {
+              vocabData: dataToExport,
+              folders,
+              testResults,
+              achievements,
+              streak,
+            },
+            null,
+            2
+          );
+          filename = folderFilter
+            ? `vocab-${folderFilter}-backup.json`
+            : "vocab-backup.json";
+          type = "application/json";
+        } else if (format === "txt") {
+          content = dataToExport
+            .map((v) => `${v.english} : ${v.vietnamese}`)
+            .join("\n");
+          filename = folderFilter
+            ? `vocab-${folderFilter}-list.txt`
+            : "vocab-list.txt";
+          type = "text/plain";
+        } else if (format === "csv") {
+          content =
+            "English,Vietnamese,Folder,Difficulty,Note\n" +
+            dataToExport
+              .map(
+                (v) =>
+                  `"${v.english}","${v.vietnamese}","${v.folder || ""}","${
+                    v.difficulty
+                  }","${v.note || ""}"`
+              )
+              .join("\n");
+          filename = folderFilter
+            ? `vocab-${folderFilter}-list.csv`
+            : "vocab-list.csv";
+          type = "text/csv";
+        }
+
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+
+        showAlert(
+          `✅ Đã xuất dữ liệu dạng ${format.toUpperCase()}${
+            folderFilter ? ` từ thư mục ${folderFilter}` : ""
+          }!`,
+          "success"
+        );
+      }
+
+      function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const data = JSON.parse(e.target.result);
+
+            if (
+              confirm(
+                "Nhập dữ liệu sẽ ghi đè lên dữ liệu hiện tại. Bạn có chắc?"
+              )
+            ) {
+              if (data.vocabData) vocabData = data.vocabData;
+              if (data.folders) folders = data.folders;
+              if (data.testResults) testResults = data.testResults;
+              if (data.achievements) achievements = data.achievements;
+              if (data.streak) streak = data.streak;
+
+              localStorage.setItem("vocabData", JSON.stringify(vocabData));
+              localStorage.setItem("folders", JSON.stringify(folders));
+              localStorage.setItem("testResults", JSON.stringify(testResults));
+              localStorage.setItem(
+                "achievements",
+                JSON.stringify(achievements)
+              );
+              localStorage.setItem("streak", JSON.stringify(streak));
+
+              updateFolderSelects();
+              displayVocab();
+              displayFolders();
+              displayBulkVocabList();
+              updateEfforts();
+              updateStreak();
+              checkAchievements();
+              updateStatistics();
+
+              showAlert("✅ Đã nhập dữ liệu thành công!", "success");
+              addNotification("📥 Đã khôi phục dữ liệu từ backup");
+            }
+          } catch (error) {
+            showAlert("❌ File không đúng định dạng!", "error");
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = "";
+      }
+
+      function clearAllData() {
+        if (
+          confirm("⚠️ XÓA TẤT CẢ DỮ LIỆU? Hành động này không thể hoàn tác!")
+        ) {
+          if (
+            confirm(
+              "Bạn có chắc chắn không? Tất cả từ vựng, test, thành tích sẽ bị xóa!"
+            )
+          ) {
+            localStorage.clear();
+            location.reload();
+          }
+        }
+      }
+
+      // Reminder
+      function checkReminder() {
+        if (!settings.reminderEnabled) return;
+
+        const now = new Date();
+        const [hours, minutes] = settings.reminderTime.split(":");
+        const reminderTime = new Date();
+        reminderTime.setHours(parseInt(hours), parseInt(minutes), 0);
+
+        const diff = reminderTime - now;
+        if (diff > 0 && diff < 60000) {
+          // Within 1 minute
+          if (Notification.permission === "granted") {
+            new Notification("🔔 Học Từ Vựng", {
+              body: "Đã đến giờ học từ vựng rồi! Hãy bắt đầu học nhé! 📚",
+              icon: "📚",
+            });
+          }
+          addNotification("⏰ Đã đến giờ học từ vựng!");
+        }
+
+        setTimeout(checkReminder, 60000); // Check every minute
+      }
+
+      // Request notification permission
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission();
+      }
+
+      // Utilities
+      function showAlert(message, type) {
+        const alertBox = document.getElementById("alertBox");
+        alertBox.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        setTimeout(() => (alertBox.innerHTML = ""), 5000);
+      }
+
+      function addNotification(message) {
+        const list = document.getElementById("notificationsList");
+        const notification = document.createElement("div");
+        notification.className = "alert alert-success";
+        notification.textContent = `${new Date().toLocaleTimeString(
+          "vi-VN"
+        )} - ${message}`;
+        list.insertBefore(notification, list.firstChild);
+
+        if (list.children.length > 20) {
+          list.removeChild(list.lastChild);
+        }
+      }
+
+      function closeEditModal() {
+        document.getElementById("editModal").classList.remove("active");
+      }
+
+      function saveData() {
+        localStorage.setItem("vocabData", JSON.stringify(vocabData));
+        displayVocab();
+        displayBulkVocabList();
+        updateStatistics();
+      }
+
+      window.onclick = function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.classList.remove("active");
+        }
+      };
+    </script>
+  </body>
+</html>
